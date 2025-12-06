@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 WDC Decider</title>
+    <style>
+        :root {
+            /* Default Dark Theme */
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #ffffff;
+            
+            /* --- LANDO (UK): Union Jack Blue & Red --- */
+            --lando-bg: linear-gradient(135deg, #000b3d 0%, #012169 60%, #3d0000 100%);
+            --lando-border: #C8102E; 
+            --lando-glow: #ffffff;
+            --lando-panel: rgba(1, 33, 105, 0.6);   
+
+            /* --- MAX (Netherlands): National Orange --- */
+            --max-bg: linear-gradient(135deg, #4a2500 0%, #a34800 60%, #e06000 100%);
+            --max-border: #FF8700;   
+            --max-glow: #ffffff;
+            --max-panel: rgba(163, 72, 0, 0.6);     
+
+            /* --- OSCAR (Australia): Green & Gold --- */
+            --oscar-bg: linear-gradient(135deg, #002b14 0%, #005226 60%, #003819 100%);
+            --oscar-border: #FFCD00; 
+            --oscar-glow: #FFCD00;
+            --oscar-panel: rgba(0, 82, 38, 0.6);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.6s ease;
+        }
+
+        /* --- HEADER & BANNER --- */
+        h1 { margin: 5px 0 2px 0; text-transform: uppercase; letter-spacing: 1px; font-size: 1.2rem; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .sub { color: rgba(255,255,255,0.7); font-size: 0.8rem; margin-bottom: 15px; text-align: center; }
+
+        #banner {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px 15px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            border: 2px solid #444;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-sizing: border-box;
+        }
+
+        #banner h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.7); margin: 0; }
+        #banner-name { font-size: 2.2rem; font-weight: 900; margin: 5px 0; font-style: italic; line-height: 1; text-transform: uppercase; }
+        #banner-reason { font-size: 0.9rem; font-weight: 500; opacity: 0.9; }
+        #banner-details { font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 5px; }
+
+        /* --- CALCULATOR GRID --- */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(30, 30, 30, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            border-top: 4px solid #444;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .card-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+        .name { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; }
+        .pts { font-family: monospace; font-size: 1rem; color: #aaa; }
+
+        label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #aaa; margin-bottom: 4px; display: block; }
+        
+        select {
+            width: 100%;
+            padding: 8px;
+            background: #111;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        select:focus { outline: none; border-color: #888; }
+
+        .live-stat {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #444;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+        .live-val { font-weight: bold; font-family: monospace; font-size: 1rem; }
+
+        /* --- SCENARIO CHEAT SHEETS --- */
+        .scenarios-container {
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            line-height: 0.1em;
+            margin-left: 10px; 
+            margin-right: 10px;
+        }
+        .section-title span { background: transparent; padding: 0 10px; }
+
+        details {
+            background: rgba(30,30,30,0.6);
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #444;
+            transition: all 0.3s ease;
+        }
+
+        summary {
+            padding: 12px 15px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style: none; /* Hide default arrow */
+        }
+        
+        /* Custom Icons */
+        summary::after { content: '+'; font-size: 1.2rem; font-weight: 300; }
+        details[open] summary::after { content: '−'; }
+
+        .scenario-content {
+            padding: 15px;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scenario Tables */
+        .scenario-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+        .scenario-table th { text-align: left; color: #888; padding-bottom: 8px; font-weight: normal; font-size: 0.7rem; text-transform: uppercase; }
+        .scenario-table td { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .scenario-table tr:last-child td { border-bottom: none; }
+        
+        /* Highlight styles */
+        .hl-pos { font-weight: bold; color: white; }
+        .hl-req { color: #ccc; }
+
+        /* Specific Driver Styles for Scenarios */
+        details.s-lando summary { background: var(--lando-panel); color: #fff; border-left: 4px solid var(--lando-border); }
+        details.s-max summary { background: var(--max-panel); color: #fff; border-left: 4px solid var(--max-border); }
+        details.s-oscar summary { background: var(--oscar-panel); color: #fff; border-left: 4px solid var(--oscar-border); }
+
+        /* --- THEME STATES --- */
+        body.win-lando { background: var(--lando-bg); background-attachment: fixed; }
+        .win-lando #banner { border-color: var(--lando-border); }
+        .win-lando #banner-name { color: var(--lando-glow); text-shadow: 0 0 25px rgba(255, 255, 255, 0.4); }
+        .card.lando { border-color: var(--lando-border); background: rgba(0, 11, 61, 0.8); }
+
+        body.win-max { background: var(--max-bg); background-attachment: fixed; }
+        .win-max #banner { border-color: var(--max-border); }
+        .win-max #banner-name { color: var(--max-border); text-shadow: 0 0 25px rgba(255, 135, 0, 0.5); }
+        .card.max { border-color: var(--max-border); background: rgba(74, 37, 0, 0.8); }
+
+        body.win-oscar { background: var(--oscar-bg); background-attachment: fixed; }
+        .win-oscar #banner { border-color: var(--oscar-border); }
+        .win-oscar #banner-name { color: var(--oscar-border); text-shadow: 0 0 25px rgba(255, 205, 0, 0.5); }
+        .card.oscar { border-color: var(--oscar-border); background: rgba(0, 43, 20, 0.8); }
+
+        #warning {
+            grid-column: 1 / -1;
+            background: rgba(255, 68, 68, 0.2);
+            color: #ffcccc;
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.8rem;
+            display: none;
+            border: 1px solid rgba(255, 68, 68, 0.4);
+            margin-bottom: 5px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Desktop Layout Fixes */
+        @media (min-width: 600px) {
+            body { padding: 30px; }
+            #banner { padding: 40px; margin-bottom: 40px; }
+            #banner-name { font-size: 3.5rem; }
+            .grid { grid-template-columns: repeat(3, 1fr); max-width: 1000px; gap: 20px; }
+            .card { padding: 25px; }
+            .name { font-size: 1.4rem; }
+            
+            .scenarios-container { 
+                max-width: 1000px; 
+                display: grid; 
+                grid-template-columns: 1fr 1fr 1fr; 
+                gap: 20px; 
+                /* IMPORTANT: This aligns items to the top, preventing blank boxes from stretching */
+                align-items: start; 
+            }
+            details { margin-bottom: 0; }
+            .section-title { grid-column: 1 / -1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>2025 WDC Decider</h1>
+    <div class="sub">Abu Dhabi Finale • Countback Rules Active</div>
+
+    <div id="banner">
+        <h2>2025 World Champion</h2>
+        <div id="banner-name">LANDO NORRIS</div>
+        <div id="banner-reason">Current Points Leader</div>
+        <div id="banner-details">408 pts (7 Wins)</div>
+    </div>
+
+    <div class="grid">
+        <div id="warning">⚠️ <b>Check Inputs:</b> Two drivers are assigned to the same position.</div>
+
+        <div class="card lando">
+            <div class="card-header">
+                <span class="name">Norris 🇬🇧</span>
+                <span class="pts">408 Pts</span>
+            </div>
+            <label>Finish Position</label>
+            <select id="pos-lando" onchange="recalc()">
+                <option value="0">Outside Top 10 (0)</option>
+                <option value="1">P1 (+25)</option>
+                <option value="2">P2 (+18)</option>
+                <option value="3">P3 (+15)</option>
+                <option value="4">P4 (+12)</option>
+                <option value="5">P5 (+10)</option>
+                <option value="6">P6 (+8)</option>
+                <option value="7">P7 (+6)</option>
+                <option value="8">P8 (+4)</option>
+                <option value="9">P9 (+2)</option>
+                <option value="10">P10 (+1)</option>
+                <option value="-1">DNF / No Score</option>
+            </select>
+            <div class="live-stat">
+                <span>Live Total</span>
+                <span class="live-val" id="total-lando">408</span>
+            </div>
+        </div>
+
+        <div class="card max">
+            <div class="card-header">
+                <span class="name">Verstappen 🇳🇱</span>
+                <span class="pts">396 Pts</span>
+            </div>
+            <label>Finish Position</label>
+            <select id="pos-max" onchange="recalc()">
+                <option value="0">Outside Top 10 (0)</option>
+                <option value="1">P1 (+25)</option>
+                <option value="2">P2 (+18)</option>
+                <option value="3">P3 (+15)</option>
+                <option value="4">P4 (+12)</option>
+                <option value="5">P5 (+10)</option>
+                <option value="6">P6 (+8)</option>
+                <option value="7">P7 (+6)</option>
+                <option value="8">P8 (+4)</option>
+                <option value="9">P9 (+2)</option>
+                <option value="10">P10 (+1)</option>
+                <option value="-1">DNF / No Score</option>
+            </select>
+            <div class="live-stat">
+                <span>Live Total</span>
+                <span class="live-val" id="total-max">396</span>
+            </div>
+        </div>
+
+        <div class="card oscar">
+            <div class="card-header">
+                <span class="name">Piastri 🇦🇺</span>
+                <span class="pts">392 Pts</span>
+            </div>
+            <label>Finish Position</label>
+            <select id="pos-oscar" onchange="recalc()">
+                <option value="0">Outside Top 10 (0)</option>
+                <option value="1">P1 (+25)</option>
+                <option value="2">P2 (+18)</option>
+                <option value="3">P3 (+15)</option>
+                <option value="4">P4 (+12)</option>
+                <option value="5">P5 (+10)</option>
+                <option value="6">P6 (+8)</option>
+                <option value="7">P7 (+6)</option>
+                <option value="8">P8 (+4)</option>
+                <option value="9">P9 (+2)</option>
+                <option value="10">P10 (+1)</option>
+                <option value="-1">DNF / No Score</option>
+            </select>
+            <div class="live-stat">
+                <span>Live Total</span>
+                <span class="live-val" id="total-oscar">392</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="scenarios-container">
+        <div class="section-title"><span>Path to Title</span></div>
+
+        <details class="s-lando">
+            <summary>How Norris Wins</summary>
+            <div class="scenario-content">
+                <div style="margin-bottom:10px; color:#fff;">🏆 <b>GUARANTEED:</b> If finishes 1st, 2nd, or 3rd.</div>
+                <table class="scenario-table">
+                    <tr><th>If Lando</th><th>Max Must Be</th><th>Oscar Must Be</th></tr>
+                    <tr><td class="hl-pos">4th, 5th</td><td>2nd or lower</td><td>Any</td></tr>
+                    <tr><td class="hl-pos">6th, 7th</td><td>2nd or lower</td><td>2nd or lower</td></tr>
+                    <tr><td class="hl-pos">8th</td><td>3rd or lower</td><td>2nd or lower</td></tr>
+                    <tr><td class="hl-pos">9th</td><td>4th or lower</td><td>2nd or lower</td></tr>
+                    <tr><td class="hl-pos">10th, 11th</td><td>4th or lower</td><td>3rd or lower</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <details class="s-max">
+            <summary>How Verstappen Wins</summary>
+            <div class="scenario-content">
+                <table class="scenario-table">
+                    <tr><th>If Max</th><th>Norris Must Be</th><th>Oscar Must Be</th></tr>
+                    <tr><td class="hl-pos">1st</td><td>4th or lower</td><td>Any</td></tr>
+                    <tr><td class="hl-pos">2nd</td><td>8th or lower</td><td>3rd or lower</td></tr>
+                    <tr><td class="hl-pos">3rd</td><td>9th or lower</td><td>2nd or lower</td></tr>
+                    <tr><td colspan="3" style="text-align:center; padding-top:8px; color:#666;">Max cannot win if 4th or lower.</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <details class="s-oscar">
+            <summary>How Piastri Wins</summary>
+            <div class="scenario-content">
+                <table class="scenario-table">
+                    <tr><th>If Oscar</th><th>Norris Must Be</th><th>Max Must Be</th></tr>
+                    <tr><td class="hl-pos">1st</td><td>6th or lower</td><td>Any</td></tr>
+                    <tr><td class="hl-pos">2nd</td><td>10th or lower</td><td>4th or lower</td></tr>
+                    <tr><td colspan="3" style="text-align:center; padding-top:8px; color:#666;">Oscar cannot win if 3rd or lower.</td></tr>
+                </table>
+            </div>
+        </details>
+
+    </div>
+
+    <script>
+        const pointsMap = { 1:25, 2:18, 3:15, 4:12, 5:10, 6:8, 7:6, 8:4, 9:2, 10:1 };
+
+        const baseStats = {
+            lando: { 
+                id: 'lando', name: 'Lando Norris', points: 408, 
+                counts: [7, 8, 2, 2, 0, 0, 1, 0, 0, 0] 
+            },
+            max: { 
+                id: 'max', name: 'Max Verstappen', points: 396, 
+                counts: [7, 5, 2, 4, 1, 1, 0, 0, 1, 1]
+            },
+            oscar: { 
+                id: 'oscar', name: 'Oscar Piastri', points: 392, 
+                counts: [7, 4, 4, 2, 3, 0, 0, 0, 1, 0]
+            }
+        };
+
+        function recalc() {
+            let drivers = [];
+            let positionsUsed = [];
+            
+            ['lando', 'max', 'oscar'].forEach(key => {
+                const d = baseStats[key];
+                const input = document.getElementById(`pos-${key}`);
+                const pos = parseInt(input.value);
+
+                let liveCounts = [...d.counts];
+                let livePoints = d.points;
+
+                if (pos > 0 && pos <= 10) {
+                    livePoints += pointsMap[pos];
+                    liveCounts[pos - 1] += 1;
+                    positionsUsed.push(pos);
+                }
+
+                document.getElementById(`total-${key}`).innerText = livePoints;
+
+                drivers.push({
+                    id: d.id, name: d.name, points: livePoints, counts: liveCounts,
+                    theme: `win-${d.id}`
+                });
+            });
+
+            // SORT LOGIC
+            drivers.sort((a, b) => {
+                if (b.points !== a.points) return b.points - a.points;
+                for (let i = 0; i < 10; i++) {
+                    if (b.counts[i] !== a.counts[i]) {
+                        const placeSuffix = (i+1) === 1 ? 'st' : (i+1) === 2 ? 'nd' : (i+1) === 3 ? 'rd' : 'th';
+                        a.reason = `Won on Countback (More ${i+1}${placeSuffix} Places)`;
+                        b.reason = `Lost on Countback (Fewer ${i+1}${placeSuffix} Places)`;
+                        return b.counts[i] - a.counts[i];
+                    }
+                }
+                return 0;
+            });
+
+            const winner = drivers[0];
+            const reason = winner.reason ? winner.reason : "Points Leader";
+            const wins = winner.counts[0];
+
+            // UPDATE UI & THEME
+            document.body.className = winner.theme;
+            document.getElementById('banner-name').innerText = winner.name;
+            document.getElementById('banner-reason').innerText = reason;
+            document.getElementById('banner-details').innerText = `${winner.points} PTS | ${wins} WINS`;
+
+            // DUPLICATE CHECK
+            const hasDuplicates = new Set(positionsUsed).size !== positionsUsed.length;
+            document.getElementById('warning').style.display = hasDuplicates ? 'block' : 'none';
+        }
+        
+        // --- NEW LOGIC: Accordion behavior (Open one at a time) ---
+        const allDetails = document.querySelectorAll('details');
+        allDetails.forEach(det => {
+            det.addEventListener('toggle', (e) => {
+                if (det.open) {
+                    // Close all others
+                    allDetails.forEach(other => {
+                        if (other !== det) other.open = false;
+                    });
+                }
+            });
+        });
+
+        recalc();
+    </script>
+</body>
+</html>
